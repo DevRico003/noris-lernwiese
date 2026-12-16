@@ -18,6 +18,14 @@ Private Android-Lernapp für Nori, gebaut nach dem Plan in [PLAN.md](docs/PLAN.m
 
 Das Debug-APK liegt unter `app/build/outputs/apk/debug/app-debug.apk`, das signierte Release-APK unter `app/build/outputs/apk/release/app-release.apk`. Die fertige Kopie für die Übergabe liegt unter `dist/Noris-Lernwiese-1.1.4.apk` (SHA-256 in `dist/SHA256SUMS.txt`).
 
+## Eltern-PIN
+
+**Start-PIN: `2468`**
+
+So kommt man in den Elternbereich: **„Für Erwachsene“ antippen → Kreis 3 Sekunden halten → `2468` eingeben.**
+
+Die PIN kann im Elternbereich unter „Eltern-PIN ändern“ geändert werden. Danach gilt die neue PIN; die `2468` ist nur der Startwert.
+
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n de.nori.lernwiese/.MainActivity
