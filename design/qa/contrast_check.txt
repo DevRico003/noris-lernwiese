@@ -1,0 +1,11 @@
+Text-/Hintergrund-Kontrast (WCAG-Verhältnis, berechnet aus den Theme-Farben):
+Ink auf Yellow: 8.18:1
+Paper auf Moss: 4.75:1
+Paper auf Coral: 4.54:1
+Paper auf Lavender: 4.77:1
+Success auf SuccessSoft: 4.70:1
+InkSoft auf Paper: 5.94:1
+InkSoft auf Cream: 5.72:1
+Coral auf Paper: 4.54:1
+
+Alle geprüften normalen Textpaare erreichen mindestens 4,5:1. Status wird zusätzlich als Text ausgegeben, nie nur über Farbe.

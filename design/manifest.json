@@ -1,0 +1,47 @@
+{
+  "note": "Private family app; Pikachu is a deliberate fan exception and the app is not for publication. No real children or other brands were used.",
+  "assets": [
+    {
+      "file": "design/reference/world_background_v001.png",
+      "origin": "Codex CLI, built-in image generation",
+      "source": "design/prompts/world-background.md",
+      "bytes": 2441333,
+      "sha256": "e3f260205f145112fbd6aa80af37407e7f1178e5471a2dc250fbade4ba5ecf85"
+    },
+    {
+      "file": "design/reference/pikachu.svg",
+      "origin": "Codex CLI, hand-authored code-native SVG; built-in image generation rejected Pikachu twice",
+      "source": "design/prompts/pikachu-svg.md",
+      "bytes": 4643,
+      "sha256": "34b27b3d275eb0ed4323aca759ace934643928d806635ba73613c99827a4d195"
+    },
+    {
+      "file": "design/qa/pikachu_preview.png",
+      "origin": "PNG preview rendered from the Pikachu SVG",
+      "source": "design/reference/pikachu.svg",
+      "bytes": 49304,
+      "sha256": "0177b6ebdd603206ccb4b9e1d01ac50cc3219fa9f23d535895c15b21093886ba"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/world_background.webp",
+      "origin": "WebP derivative of the Codex background for Android",
+      "source": "design/reference/world_background_v001.png",
+      "bytes": 178098,
+      "sha256": "d28a18f5c6e647a1f88a248b220859b73024c9bdbc4754709c22074a91bec43e"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/pikachu.png",
+      "origin": "PNG derivative of the Pikachu SVG preview for Android",
+      "source": "design/qa/pikachu_preview.png",
+      "bytes": 62467,
+      "sha256": "5b682cc6faf0b80eab244942b4152dc46235ca55ad0019f2982fd1d2910f7f37"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/app_icon.png",
+      "origin": "Pillow composite of the Pikachu preview on a cream/yellow circle",
+      "source": "design/qa/pikachu_preview.png",
+      "bytes": 75720,
+      "sha256": "de595a739c798cc6db07b52e03551d84fc612b732b662c8ca96257e112a69b50"
+    }
+  ]
+}

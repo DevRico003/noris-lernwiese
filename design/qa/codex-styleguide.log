@@ -1,0 +1,733 @@
+Reading prompt from stdin...
+OpenAI Codex v0.169.0
+--------
+workdir: /Users/devrico003/Documents/deepseek-harness/default-workspace/vorschul-app
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a27eec-815f-74e2-a926-63616263d48b
+--------
+user
+Read app/src/main/java/de/nori/lernwiese/ui/Theme.kt and app/src/main/java/de/nori/lernwiese/ui/Components.kt. Using the two attached images as visual references, write a concise German style guide for this private preschool app at design/styleguide.md and a machine-readable design/tokens.json. Cover: character, palette with hex codes, typography (Fredoka for headlines, Nunito for body), corner radii, spacing, touch targets, illustration rules, motion, audio/voice, do/don\x27t, and accessibility. Keep it practical and consistent with the implemented Compose theme. Do not change any code or generate images.
+codex
+Ich prüfe die Compose-Dateien und suche im Projekt nach den beiden Bildreferenzen. Anschließend erstelle ich den deutschen Styleguide und die passenden JSON-Tokens.
+exec
+/bin/zsh -lc "cat app/src/main/java/de/nori/lernwiese/ui/{Theme,Components}.kt; ls -la design; find . -iname '*world_background*' -o -iname '*pikachu*' -o -name AGENTS.md; git status --short" in /Users/devrico003/Documents/deepseek-harness/default-workspace/vorschul-app
+ exited 128 in 0ms:
+package de.nori.lernwiese.ui
+
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Typography
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import de.nori.lernwiese.R
+import de.nori.lernwiese.model.AreaId
+
+object NoriColors {
+    val Cream = Color(0xFFFFF8EA)
+    val CreamDark = Color(0xFFF1E4CE)
+    val Paper = Color(0xFFFFFDF7)
+    val Ink = Color(0xFF24343D)
+    val InkSoft = Color(0xFF56656C)
+    val InkFaint = Color(0xFF879397)
+    val Yellow = Color(0xFFF6C945)
+    val YellowSoft = Color(0xFFFFE9A6)
+    val Moss = Color(0xFF6C9B5A)
+    val MossSoft = Color(0xFFE2F0D8)
+    val Sky = Color(0xFF78B8C9)
+    val SkySoft = Color(0xFFE0F1F4)
+    val Coral = Color(0xFFE37A63)
+    val CoralSoft = Color(0xFFFCE3D9)
+    val Lavender = Color(0xFF998FC8)
+    val LavenderSoft = Color(0xFFECE7F9)
+    val Success = Color(0xFF5F9C68)
+    val SuccessSoft = Color(0xFFE6F2DF)
+    val Shadow = Color(0x2224343D)
+}
+
+val NunitoFamily = FontFamily(
+    Font(R.font.nunito_400, FontWeight.Normal),
+    Font(R.font.nunito_600, FontWeight.SemiBold),
+    Font(R.font.nunito_700, FontWeight.Bold)
+)
+
+val FredokaFamily = FontFamily(
+    Font(R.font.fredoka_500, FontWeight.Medium),
+    Font(R.font.fredoka_600, FontWeight.SemiBold),
+    Font(R.font.fredoka_700, FontWeight.Bold)
+)
+
+private val NoriTypography = Typography(
+    displayLarge = TextStyle(
+        fontFamily = FredokaFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 52.sp,
+        lineHeight = 56.sp,
+        color = NoriColors.Ink
+    ),
+    displayMedium = TextStyle(
+        fontFamily = FredokaFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 40.sp,
+        lineHeight = 46.sp,
+        color = NoriColors.Ink
+    ),
+    headlineLarge = TextStyle(
+        fontFamily = FredokaFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 32.sp,
+        lineHeight = 38.sp,
+        color = NoriColors.Ink
+    ),
+    headlineMedium = TextStyle(
+        fontFamily = FredokaFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 26.sp,
+        lineHeight = 32.sp,
+        color = NoriColors.Ink
+    ),
+    titleLarge = TextStyle(
+        fontFamily = FredokaFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 22.sp,
+        lineHeight = 28.sp,
+        color = NoriColors.Ink
+    ),
+    titleMedium = TextStyle(
+        fontFamily = NunitoFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 18.sp,
+        lineHeight = 24.sp,
+        color = NoriColors.Ink
+    ),
+    bodyLarge = TextStyle(
+        fontFamily = NunitoFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 18.sp,
+        lineHeight = 26.sp,
+        color = NoriColors.Ink
+    ),
+    bodyMedium = TextStyle(
+        fontFamily = NunitoFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 16.sp,
+        lineHeight = 23.sp,
+        color = NoriColors.InkSoft
+    ),
+    labelLarge = TextStyle(
+        fontFamily = NunitoFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 17.sp,
+        lineHeight = 22.sp,
+        color = NoriColors.Ink
+    ),
+    labelMedium = TextStyle(
+        fontFamily = NunitoFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 14.sp,
+        lineHeight = 18.sp,
+        color = NoriColors.InkSoft
+    )
+)
+
+private val NoriColorScheme = lightColorScheme(
+    primary = NoriColors.Yellow,
+    onPrimary = NoriColors.Ink,
+    secondary = NoriColors.Moss,
+    onSecondary = NoriColors.Paper,
+    tertiary = NoriColors.Coral,
+    background = NoriColors.Cream,
+    onBackground = NoriColors.Ink,
+    surface = NoriColors.Paper,
+    onSurface = NoriColors.Ink,
+    surfaceVariant = NoriColors.CreamDark,
+    onSurfaceVariant = NoriColors.InkSoft,
+    outline = NoriColors.InkFaint
+)
+
+private val NoriShapes = Shapes(
+    extraSmall = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(18.dp),
+    medium = RoundedCornerShape(26.dp),
+    large = RoundedCornerShape(34.dp),
+    extraLarge = RoundedCornerShape(44.dp)
+)
+
+@Composable
+fun NoriTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = NoriColorScheme,
+        typography = NoriTypography,
+        shapes = NoriShapes,
+        content = content
+    )
+}
+
+fun areaColor(area: AreaId): Color = when (area) {
+    AreaId.NUMBERS -> NoriColors.Yellow
+    AreaId.LETTERS -> NoriColors.Moss
+    AreaId.WRITING -> NoriColors.Coral
+    AreaId.THINKING -> NoriColors.Lavender
+}
+
+fun areaSoftColor(area: AreaId): Color = when (area) {
+    AreaId.NUMBERS -> NoriColors.YellowSoft
+    AreaId.LETTERS -> NoriColors.MossSoft
+    AreaId.WRITING -> NoriColors.CoralSoft
+    AreaId.THINKING -> NoriColors.LavenderSoft
+}
+
+fun areaOnColor(area: AreaId): Color = when (area) {
+    AreaId.NUMBERS -> NoriColors.Ink
+    AreaId.LETTERS -> NoriColors.Paper
+    AreaId.WRITING -> NoriColors.Paper
+    AreaId.THINKING -> NoriColors.Paper
+}
+package de.nori.lernwiese.ui
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Calculate
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import de.nori.lernwiese.R
+import de.nori.lernwiese.model.AreaId
+import de.nori.lernwiese.model.SkillState
+
+@Composable
+fun PikachuArt(
+    modifier: Modifier = Modifier,
+    contentDescription: String = "Pikachu, Noris Begleiter"
+) {
+    Image(
+        painter = painterResource(R.drawable.pikachu),
+        contentDescription = contentDescription,
+        modifier = modifier,
+        contentScale = ContentScale.Fit
+    )
+}
+
+@Composable
+fun RoundIconButton(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    background: Color = NoriColors.Paper,
+    tint: Color = NoriColors.Ink,
+    size: Dp = 64.dp
+) {
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(background)
+            .clickable(onClick = onClick)
+            .semantics {
+                role = Role.Button
+                this.contentDescription = contentDescription
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(size * 0.48f)
+        )
+    }
+}
+
+@Composable
+fun BackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    RoundIconButton(
+        icon = Icons.Rounded.ArrowBack,
+        contentDescription = "Zurück",
+        onClick = onClick,
+        modifier = modifier
+    )
+}
+
+@Composable
+fun AudioButton(onClick: () -> Unit, modifier: Modifier = Modifier, background: Color = NoriColors.Yellow) {
+    RoundIconButton(
+        icon = Icons.Rounded.VolumeUp,
+        contentDescription = "Anweisung noch einmal anhören",
+        onClick = onClick,
+        modifier = modifier,
+        background = background
+    )
+}
+
+@Composable
+fun ParentAreaButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier,
+        shape = RoundedCornerShape(24.dp),
+        color = NoriColors.Paper.copy(alpha = 0.92f),
+        border = BorderStroke(1.dp, NoriColors.CreamDark),
+        shadowElevation = 1.dp
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Lock,
+                contentDescription = null,
+                tint = NoriColors.InkSoft,
+                modifier = Modifier.size(20.dp)
+            )
+            Text(
+                text = "Für Erwachsene",
+                style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
+                color = NoriColors.InkSoft
+            )
+        }
+    }
+}
+
+@Composable
+fun SoftCard(
+    modifier: Modifier = Modifier,
+    color: Color = NoriColors.Paper,
+    borderColor: Color = NoriColors.CreamDark,
+    content: @Composable () -> Unit
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(30.dp),
+        color = color,
+        border = BorderStroke(1.5.dp, borderColor),
+        shadowElevation = 2.dp
+    ) {
+        Box(modifier = Modifier.padding(20.dp)) { content() }
+    }
+}
+
+@Composable
+fun TopBar(
+    title: String,
+    subtitle: String? = null,
+    onBack: (() -> Unit)? = null,
+    onAudio: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
+    audioBackground: Color = NoriColors.Yellow,
+    trailing: (@Composable () -> Unit)? = null
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        if (onBack != null) {
+            BackButton(onClick = onBack)
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = androidx.compose.material3.MaterialTheme.typography.headlineMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+        if (onAudio != null) {
+            AudioButton(onClick = onAudio, background = audioBackground)
+        }
+        if (trailing != null) {
+            trailing()
+        }
+    }
+}
+
+@Composable
+fun PrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    containerColor: Color = NoriColors.Yellow,
+    contentColor: Color = NoriColors.Ink,
+    enabled: Boolean = true
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 68.dp),
+        shape = RoundedCornerShape(26.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = containerColor,
+            contentColor = contentColor,
+            disabledContainerColor = NoriColors.CreamDark,
+            disabledContentColor = NoriColors.InkFaint
+        )
+    ) {
+        Text(
+            text = text,
+            style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+fun areaIcon(area: AreaId): ImageVector = when (area) {
+    AreaId.NUMBERS -> Icons.Rounded.Calculate
+    AreaId.LETTERS -> Icons.Rounded.MenuBook
+    AreaId.WRITING -> Icons.Rounded.Edit
+    AreaId.THINKING -> Icons.Rounded.Lightbulb
+}
+
+@Composable
+fun AreaIcon(area: AreaId, modifier: Modifier = Modifier, tint: Color = areaOnColor(area)) {
+    Icon(
+        imageVector = areaIcon(area),
+        contentDescription = null,
+        tint = tint,
+        modifier = modifier
+    )
+}
+
+@Composable
+fun SkillStateChip(state: SkillState) {
+    val (bg, fg) = when (state) {
+        SkillState.MASTERED -> NoriColors.SuccessSoft to NoriColors.Success
+        SkillState.PRACTICING -> NoriColors.YellowSoft to NoriColors.Ink
+        SkillState.NEW -> NoriColors.CreamDark to NoriColors.InkSoft
+    }
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = bg
+    ) {
+        Text(
+            text = state.label,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
+            color = fg
+        )
+    }
+}
+
+@Composable
+fun SectionLabel(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text.uppercase(),
+        modifier = modifier.padding(top = 4.dp, bottom = 6.dp),
+        style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
+        color = NoriColors.InkSoft,
+        letterSpacing = 1.2.sp,
+        fontWeight = FontWeight.Bold
+    )
+}
+
+@Composable
+fun EmojiText(emoji: String, modifier: Modifier = Modifier, size: Int = 64) {
+    Text(
+        text = emoji,
+        modifier = modifier,
+        fontSize = size.sp,
+        lineHeight = (size * 1.12f).sp,
+        textAlign = TextAlign.Center
+    )
+}
+total 0
+drwxr-xr-x@  7 devrico003  staff  224 Dec 16 13:21 .
+drwxr-xr-x@ 14 devrico003  staff  448 Dec 16 13:42 ..
+drwxr-xr-x@  2 devrico003  staff   64 Dec 16 13:21 exports
+drwxr-xr-x@  5 devrico003  staff  160 Dec 16 13:23 prompts
+drwxr-xr-x@ 27 devrico003  staff  864 Dec 16 13:55 qa
+drwxr-xr-x@  2 devrico003  staff   64 Dec 16 13:21 raw
+drwxr-xr-x@  4 devrico003  staff  128 Dec 16 13:25 reference
+./design/qa/codex-pikachu-svg.log
+./design/qa/pikachu_preview.png
+./design/prompts/pikachu-svg.md
+./design/prompts/pikachu-reference.md
+./design/reference/pikachu.svg
+./design/reference/world_background_v001.png
+./app/build/intermediates/packaged_res/debug/packageDebugResources/drawable-nodpi-v4/world_background.webp
+./app/build/intermediates/packaged_res/debug/packageDebugResources/drawable-nodpi-v4/pikachu.png
+./app/build/intermediates/merged_res/debug/mergeDebugResources/drawable-nodpi_world_background.webp.flat
+./app/build/intermediates/merged_res/debug/mergeDebugResources/drawable-nodpi_pikachu.png.flat
+./app/src/main/res/drawable-nodpi/world_background.webp
+./app/src/main/res/drawable-nodpi/pikachu.png
+fatal: not a git repository (or any of the parent directories): .git
+
+exec
+/bin/zsh -lc 'pwd; file design/reference/world_background_v001.png design/qa/pikachu_preview.png' in /Users/devrico003/Documents/deepseek-harness/default-workspace/vorschul-app
+ succeeded in 0ms:
+/Users/devrico003/Documents/deepseek-harness/default-workspace/vorschul-app
+design/reference/world_background_v001.png: PNG image data, 1586 x 992, 8-bit/color RGB, non-interlaced
+design/qa/pikachu_preview.png:              PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+
+exec
+/bin/zsh -lc "rg -n 'tween\\(|animate|speak\\(|setSpeechRate|setPitch|Locale.GERMAN|TextToSpeech' app/src/main/java | head -35; ls design/{styleguide.md,tokens.json}" in /Users/devrico003/Documents/deepseek-harness/default-workspace/vorschul-app
+ exited 1 in 77ms:
+app/src/main/java/de/nori/lernwiese/data/ReportExporter.kt:27:        root.put("generatedAt", SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.GERMANY).format(Date()))
+app/src/main/java/de/nori/lernwiese/data/ReportExporter.kt:85:        canvas.drawText("Lernbeobachtung · " + SimpleDateFormat("dd.MM.yyyy", Locale.GERMANY).format(Date()), 40f, y, muted)
+app/src/main/java/de/nori/lernwiese/ui/ParentScreen.kt:327:        SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.GERMANY).format(Date(it))
+ls: design/styleguide.md: No such file or directory
+ls: design/tokens.json: No such file or directory
+
+codex
+Beide Bilder sind im Projekt vorhanden. Ich habe sie geprüft und übernehme die Werte aus Compose. Empfehlungen zu Bewegung, Stimme und Kontrast kennzeichne ich getrennt von den implementierten Vorgaben.
+exec
+/bin/zsh -lc "cat > design/styleguide.md <<'EOF'
+# Noris Lernwiese · Styleguide
+
+Die Lernwiese wirkt wie ein sonniges Bilderbuch. Pikachu begleitet das Kind auf Augenhöhe. Pro Schritt gibt es eine kurze Aufgabe und eine klar erkennbare Hauptaktion. Das Kind bestimmt das Tempo.
+
+Farben, Schriftstile und Maße folgen [Theme.kt](../app/src/main/java/de/nori/lernwiese/ui/Theme.kt) und [Components.kt](../app/src/main/java/de/nori/lernwiese/ui/Components.kt). Die [Tokens](tokens.json) trennen diese Werte von Empfehlungen unter "'`guidance`.
+
+## Farben
+
+| Einsatz | Grundfarbe | Helle Variante |
+|---|---|---|
+| Hintergrund und Ränder | Cream `#FFF8EA` | CreamDark `#F1E4CE` (dunkler) |
+| Karten und runde Tasten | Paper `#FFFDF7` | – |
+| Text und Hinweise | Ink `#24343D` | InkSoft `#56656C` |
+| Konturen und deaktivierter Text | InkFaint `#879397` | – |
+| Hauptaktion · Zahlen · Rechner | Yellow `#F6C945` | YellowSoft `#FFE9A6` |
+| Buchstaben · Buch | Moss `#6C9B5A` | MossSoft `#E2F0D8` |
+| Schreiben · Stift | Coral `#E37A63` | CoralSoft `#FCE3D9` |
+| Denken · Glühbirne | Lavender `#998FC8` | LavenderSoft `#ECE7F9` |
+| Himmel und Wasser | Sky `#78B8C9` | SkySoft `#E0F1F4` |
+| Erfolg | Success `#5F9C68` | SuccessSoft `#E6F2DF` |
+
+Shadow `#2224343D` nutzt Androids Format #AARRGGBB. Bereichssymbole stehen in Ink auf Yellow und in Paper auf Moss, Coral und Lavender. Für lesbare Beschriftungen Ink auf der hellen Variante verwenden.
+
+## Schrift
+
+Größe und Zeilenhöhe in sp. Fredoka trägt die Überschriften, Nunito die Aufgaben, Hinweise und Tasten. Standardfarbe ist Ink.
+
+| Compose-Stil | Familie und Gewicht | Größe / Zeile |
+|---|---|---|
+| displayLarge · displayMedium | Fredoka 700 | 52/56 · 40/46 |
+| headlineLarge · headlineMedium | Fredoka 600 | 32/38 · 26/32 |
+| titleLarge | Fredoka 600 | 22/28 |
+| titleMedium | Nunito 700 | 18/24 |
+| bodyLarge | Nunito 600 | 18/26 |
+| bodyMedium | Nunito 400, InkSoft | 16/23 |
+| labelLarge · labelMedium | Nunito 700, klein in InkSoft | 17/22 · 14/18 |
+
+In der Kopfzeile stehen Titel und Untertitel in headlineMedium und bodyMedium mit je höchstens zwei Zeilen. Für Aufgaben bodyLarge wählen. Versalien nur für kurze Abschnittsmarken mit 1,2 sp Zeichenabstand.
+
+## Formen, Abstände und Tippflächen
+
+Alle Maße in dp. Die fünf Theme-Radien von extraSmall bis extraLarge sind **12, 18, 26, 34 und 44**. Bei fertigen Komponenten gelten deren eigene Maße.
+
+| Komponente | Anwendung |
+|---|---|
+| PrimaryButton | Volle Breite, mindestens 68 hoch, Radius 26, labelLarge in Ink auf Yellow |
+| RoundIconButton | Kreis mit Ø 64, abgerundetes Symbol mit 48 % des Durchmessers. In der Kopfzeile 12 Abstand zwischen Elementen |
+| SoftCard | Radius 30, innen 20, Rand 1,5 in CreamDark, Schattenhöhe 2 |
+| Für Erwachsene | Radius 24, innen 16 horizontal und 10 vertikal, 8 zwischen Schloss und Text |
+| Lernstand | Kapselform mit 50 % Rundung, innen 12 horizontal und 6 vertikal |
+
+## Illustration
+
+- [Lernwelt](reference/world_background_v001.png) mit warmer Papierkörnung, weichen Hügeln und blassen Fernfarben gestalten. Bach links und Weg rechts rahmen die freie Wiesenmitte. Dort liegt die Aufgabe. Text bekommt eine ruhige Paper-Fläche.
+- [Pikachu](qa/pikachu_preview.png) behält die klare dunkelblaue Kontur, gelbe Flächen, rote Wangen und wenige Glanzlichter. Proportional einpassen (`Fit`), Ohren und Schwanz vollständig zeigen. Die Figur darf keine Antwort verdecken.
+
+## Empfehlungen für Interaktion und Barrierefreiheit
+
+- **Bewegung** hebt nur die aktuelle Antwort hervor. Eine sanfte Überblendung von 180 ms genügt. Bei reduzierter Bewegung den Endzustand sofort zeigen. Die nächste Aufgabe wartet auf das Kind.
+- **Stimme** spricht ruhig auf Deutsch und nennt eine Handlung pro Satz. Die gelbe Lautsprechertaste wiederholt die Anweisung. Laufende Sprache vor der Wiederholung stoppen. Aufgabe und Rückmeldung müssen auch stumm verständlich bleiben.
+- **Bedienung** braucht mindestens 48 × 48 dp aktive Fläche, für Kinder möglichst 64 × 64 dp oder mehr. Mit großer Systemschrift auf abgeschnittene Aufgaben prüfen. TalkBack soll jede Taste einmal mit ihrer Funktion ansagen, etwa „Anweisung noch einmal anhören“. Dekoration überspringen.
+- **Kontrast** für normalen Text mit mindestens 4,5:1 planen. Paper auf Moss, Coral oder Lavender sowie Success auf SuccessSoft unterschreiten das Ziel. Lernstand zusätzlich ausschreiben und für neue Statusbeschriftungen Ink verwenden.
+
+| So geht’s | Vermeiden |
+|---|---|
+| „Tippe auf die drei Äpfel.“ | Mehrere Aufträge in einem Satz |
+| „Zähl noch einmal mit mir.“ Dazu die Äpfel einzeln markieren. | Rotes Blinken, Fehlerton oder Zeitdruck |
+| Buchsymbol und „Buchstaben“ gemeinsam zeigen | Den Bereich allein durch Grün kennzeichnen |
+EOF
+cat > design/tokens.json <<'"'EOF'
+{
+  \"theme\": {
+    \"colorFormat\": \"#RRGGBB / #AARRGGBB\",
+    \"colors\": {
+      \"Cream\": \"#FFF8EA\", \"CreamDark\": \"#F1E4CE\", \"Paper\": \"#FFFDF7\",
+      \"Ink\": \"#24343D\", \"InkSoft\": \"#56656C\", \"InkFaint\": \"#879397\",
+      \"Yellow\": \"#F6C945\", \"YellowSoft\": \"#FFE9A6\",
+      \"Moss\": \"#6C9B5A\", \"MossSoft\": \"#E2F0D8\",
+      \"Sky\": \"#78B8C9\", \"SkySoft\": \"#E0F1F4\",
+      \"Coral\": \"#E37A63\", \"CoralSoft\": \"#FCE3D9\",
+      \"Lavender\": \"#998FC8\", \"LavenderSoft\": \"#ECE7F9\",
+      \"Success\": \"#5F9C68\", \"SuccessSoft\": \"#E6F2DF\",
+      \"Shadow\": \"#2224343D\"
+    },
+    \"colorScheme\": {
+      \"primary\": \"Yellow\", \"onPrimary\": \"Ink\", \"secondary\": \"Moss\", \"onSecondary\": \"Paper\",
+      \"tertiary\": \"Coral\", \"background\": \"Cream\", \"onBackground\": \"Ink\",
+      \"surface\": \"Paper\", \"onSurface\": \"Ink\", \"surfaceVariant\": \"CreamDark\",
+      \"onSurfaceVariant\": \"InkSoft\", \"outline\": \"InkFaint\"
+    },
+    \"areas\": {
+      \"NUMBERS\": {\"color\": \"Yellow\", \"soft\": \"YellowSoft\", \"onColor\": \"Ink\", \"icon\": \"Calculate\"},
+      \"LETTERS\": {\"color\": \"Moss\", \"soft\": \"MossSoft\", \"onColor\": \"Paper\", \"icon\": \"MenuBook\"},
+      \"WRITING\": {\"color\": \"Coral\", \"soft\": \"CoralSoft\", \"onColor\": \"Paper\", \"icon\": \"Edit\"},
+      \"THINKING\": {\"color\": \"Lavender\", \"soft\": \"LavenderSoft\", \"onColor\": \"Paper\", \"icon\": \"Lightbulb\"}
+    },
+    \"typography\": {
+      \"displayLarge\": {\"family\": \"Fredoka\", \"weight\": 700, \"sizeSp\": 52, \"lineHeightSp\": 56, \"color\": \"Ink\"},
+      \"displayMedium\": {\"family\": \"Fredoka\", \"weight\": 700, \"sizeSp\": 40, \"lineHeightSp\": 46, \"color\": \"Ink\"},
+      \"headlineLarge\": {\"family\": \"Fredoka\", \"weight\": 600, \"sizeSp\": 32, \"lineHeightSp\": 38, \"color\": \"Ink\"},
+      \"headlineMedium\": {\"family\": \"Fredoka\", \"weight\": 600, \"sizeSp\": 26, \"lineHeightSp\": 32, \"color\": \"Ink\"},
+      \"titleLarge\": {\"family\": \"Fredoka\", \"weight\": 600, \"sizeSp\": 22, \"lineHeightSp\": 28, \"color\": \"Ink\"},
+      \"titleMedium\": {\"family\": \"Nunito\", \"weight\": 700, \"sizeSp\": 18, \"lineHeightSp\": 24, \"color\": \"Ink\"},
+      \"bodyLarge\": {\"family\": \"Nunito\", \"weight\": 600, \"sizeSp\": 18, \"lineHeightSp\": 26, \"color\": \"Ink\"},
+      \"bodyMedium\": {\"family\": \"Nunito\", \"weight\": 400, \"sizeSp\": 16, \"lineHeightSp\": 23, \"color\": \"InkSoft\"},
+      \"labelLarge\": {\"family\": \"Nunito\", \"weight\": 700, \"sizeSp\": 17, \"lineHeightSp\": 22, \"color\": \"Ink\"},
+      \"labelMedium\": {\"family\": \"Nunito\", \"weight\": 700, \"sizeSp\": 14, \"lineHeightSp\": 18, \"color\": \"InkSoft\"}
+    },
+    \"radiusDp\": {\"extraSmall\": 12, \"small\": 18, \"medium\": 26, \"large\": 34, \"extraLarge\": 44}
+  },
+  \"components\": {
+    \"PikachuArt\": {\"contentScale\": \"Fit\", \"contentDescription\": \"Pikachu, Noris Begleiter\"},
+    \"RoundIconButton\": {\"shape\": \"circle\", \"diameterDp\": 64, \"iconSizeRatio\": 0.48, \"background\": \"Paper\", \"tint\": \"Ink\"},
+    \"AudioButton\": {\"base\": \"RoundIconButton\", \"background\": \"Yellow\", \"contentDescription\": \"Anweisung noch einmal anhören\"},
+    \"PrimaryButton\": {
+      \"fullWidth\": true, \"minHeightDp\": 68, \"radiusDp\": 26, \"textStyle\": \"labelLarge\",
+      \"background\": \"Yellow\", \"content\": \"Ink\", \"disabledBackground\": \"CreamDark\", \"disabledContent\": \"InkFaint\"
+    },
+    \"TopBar\": {\"gapDp\": 12, \"titleStyle\": \"headlineMedium\", \"subtitleStyle\": \"bodyMedium\", \"maxLinesPerText\": 2},
+    \"SoftCard\": {\"radiusDp\": 30, \"paddingDp\": 20, \"borderDp\": 1.5, \"elevationDp\": 2, \"background\": \"Paper\", \"border\": \"CreamDark\"},
+    \"ParentAreaButton\": {
+      \"radiusDp\": 24, \"paddingHorizontalDp\": 16, \"paddingVerticalDp\": 10, \"gapDp\": 8, \"iconSizeDp\": 20,
+      \"background\": \"Paper\", \"backgroundAlpha\": 0.92, \"border\": \"CreamDark\", \"borderDp\": 1, \"elevationDp\": 1, \"textStyle\": \"labelMedium\"
+    },
+    \"SkillStateChip\": {
+      \"radiusPercent\": 50, \"paddingHorizontalDp\": 12, \"paddingVerticalDp\": 6, \"textStyle\": \"labelMedium\",
+      \"states\": {
+        \"MASTERED\": {\"background\": \"SuccessSoft\", \"content\": \"Success\"},
+        \"PRACTICING\": {\"background\": \"YellowSoft\", \"content\": \"Ink\"},
+        \"NEW\": {\"background\": \"CreamDark\", \"content\": \"InkSoft\"}
+      }
+    },
+    \"SectionLabel\": {\"textStyle\": \"labelMedium\", \"uppercase\": true, \"letterSpacingSp\": 1.2, \"paddingTopDp\": 4, \"paddingBottomDp\": 6}
+  },
+  \"guidance\": {
+    \"illustration\": {\"world\": \"reference/world_background_v001.png\", \"companion\": \"qa/pikachu_preview.png\", \"keepCenterClear\": true, \"cropCompanion\": false},
+    \"motion\": {\"feedbackFadeMs\": 180, \"reducedMotionMs\": 0, \"autoAdvance\": false},
+    \"voice\": {\"locale\": \"de-DE\", \"tone\": \"ruhig und ermutigend\", \"actionsPerSentence\": 1, \"replay\": true, \"overlap\": false},
+    \"accessibility\": {\"minTouchTargetDp\": 48, \"preferredChildTouchTargetDp\": 64, \"minNormalTextContrast\": 4.5, \"colorOnly\": false, \"audioRequired\": false}
+  }
+}
+EOF
+python3 - <<'PY'
+import json,re,pathlib
+p=pathlib.Path('design')
+d=json.loads((p/'tokens.json').read_text())
+s=(p/'styleguide.md').read_text()
+k=pathlib.Path('app/src/main/java/de/nori/lernwiese/ui/Theme.kt').read_text()
+c=d['theme']['colors']
+assert c=={n:'#'+h.removeprefix('FF') for n,h in re.findall(r'val (\\w+) = Color\\(0x(\\w+)\\)',k)}
+assert all(v in s for v in c.values())
+assert all((p/x).exists() for x in re.findall(r'\\]\\((.*?)\\)',s))
+for name,t in d['theme']['typography'].items():
+ b=k.split(name+' = TextStyle(')[1].split(')')[0]
+ assert all(x in b for x in [t['family']+'Family',{400:'Normal',600:'SemiBold',700:'Bold'}[t['weight']],f\"fontSize = {t['sizeSp']}.sp\",f\"lineHeight = {t['lineHeightSp']}.sp\",'NoriColors.'+t['color']+'\\n'])
+print('JSON, colors, links, typography OK')
+PY" in /Users/devrico003/Documents/deepseek-harness/default-workspace/vorschul-app
+ succeeded in 0ms:
+JSON, colors, links, typography OK
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json
+d=json.load(open('design/tokens.json'))['theme']['colors']
+def lum(n):
+ rgb=bytes.fromhex(d[n][1:])
+ return .05+sum(w*((x/255+.055)/1.055)**2.4 for x,w in zip(rgb,[.2126,.7152,.0722]))
+for n in ['Moss','Coral','Lavender','Success']:
+ print(n,lum('SuccessSoft' if n=='Success' else 'Paper')/lum(n))
+PY" in /Users/devrico003/Documents/deepseek-harness/default-workspace/vorschul-app
+ succeeded in 0ms:
+Moss 3.1890356798633137
+Coral 2.8554256674423297
+Lavender 2.9006357734704036
+Success 2.814558259212095
+
+codex
+Erstellt und geprüft:
+
+- [design/styleguide.md](design/styleguide.md) – deutscher Styleguide mit allen gewünschten Themen und beiden Bildreferenzen.
+- [design/tokens.json](design/tokens.json) – valide, maschinenlesbare Design-Tokens passend zum Compose-Theme.
+
+Empfehlungen zu Bewegung, Stimme und Barrierefreiheit sind von implementierten Werten getrennt. Bestehende Kontrastprobleme sind dokumentiert.
+
+Kein Anwendungscode geändert und keine Bilder generiert.
+tokens used
+23.134
+Erstellt und geprüft:
+
+- [design/styleguide.md](design/styleguide.md) – deutscher Styleguide mit allen gewünschten Themen und beiden Bildreferenzen.
+- [design/tokens.json](design/tokens.json) – valide, maschinenlesbare Design-Tokens passend zum Compose-Theme.
+
+Empfehlungen zu Bewegung, Stimme und Barrierefreiheit sind von implementierten Werten getrennt. Bestehende Kontrastprobleme sind dokumentiert.
+
+Kein Anwendungscode geändert und keine Bilder generiert.

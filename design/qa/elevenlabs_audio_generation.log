@@ -1,0 +1,16 @@
+10/142  card_numbers_decompose  ok  42256 bytes
+20/142  round_count5_1  ok  14671 bytes
+30/142  round_decompose_1  ok  29300 bytes
+40/142  round_groups_3  ok  38286 bytes
+50/142  round_match_1  ok  14671 bytes
+60/142  round_odd_3  ok  15925 bytes
+70/142  trace_writing_letters_d  ok  56258 bytes
+80/142  trace_writing_letters_n  ok  55004 bytes
+90/142  trace_writing_letters_x  ok  55004 bytes
+100/142  trace_writing_numbers_7  ok  53123 bytes
+110/142  trace_writing_name_name_o  ok  56258 bytes
+120/142  explain_letters_initial  ok  127311 bytes
+130/142  explain_writing_name  ok  118952 bytes
+140/142  activity_done  ok  23030 bytes
+142/142  pause  ok  39540 bytes
+Generated/cached 142 files in /Users/devrico003/Documents/deepseek-harness/default-workspace/vorschul-app/design/audio_work
